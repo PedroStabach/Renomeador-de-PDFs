@@ -1,0 +1,11 @@
+# Comunicação com Ollama (requisições HTTP locais)
+requests
+
+# Leitura de PDFs
+PyMuPDF==1.24.9  # (também conhecido como fitz, rápido e leve)
+
+# Monitoramento da pasta (para detectar novos arquivos automaticamente)
+watchdog
+
+# Geração de PDFs de teste (caso queira criar exemplos)
+reportlab

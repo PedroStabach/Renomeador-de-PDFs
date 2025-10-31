@@ -11,6 +11,8 @@ def analyze_document_with_ollama(text: str) -> dict:
     - data: data no formato DD-MM-AAAA
     - motivo: (apenas se for advertência)
 
+    Regra IMPORTANTE: se o texto contiver um intervalo de datas (por exemplo "14-04-2024 a 15-05-2025" ou "14/04/2024 - 15/05/2025"), **use a segunda data (a final)** como valor de "data". Se houver várias datas, escolha a data mais recente que represente o fim do período. Se não houver data, retorne "SEM_DATA".
+    
     Responda SOMENTE em JSON válido.
 
     Texto:
@@ -19,7 +21,7 @@ def analyze_document_with_ollama(text: str) -> dict:
 
     response = requests.post(
         "http://localhost:11434/api/generate",
-        json={"model": "llama3", "prompt": prompt}
+        json={"model": "llama3-mini", "prompt": prompt}
     )
 
     output = ""
